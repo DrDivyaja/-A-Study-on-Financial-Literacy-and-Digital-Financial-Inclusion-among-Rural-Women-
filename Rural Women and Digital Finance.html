@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rural Women and Digital Finance</title>
+<meta name="claude:search" content="Project website for a study on financial literacy and digital financial inclusion among rural women in India. It explains the problem, objectives and method, and has two interactive self-checks: a six-question financial literacy quiz and a digital banking checklist. Clean teal and saffron design with light and dark themes. Similar to a research project microsite or an awareness page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one calm column of sections, a 4-rung "account to active use" ladder as the visual motif */
+:root{--bg:#f6f8f7;--surface:#ffffff;--ink:#13283a;--muted:#51636f;--line:#d6e0dd;--teal:#0e6e66;--teal-soft:#dff1ee;--saffron:#e59a00;--saffron-soft:#fff1d1;--rose:#b4431c;--good:#1b7a43;--display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Source Sans 3","Segoe UI",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a22;--surface:#152530;--ink:#e8f0ee;--muted:#9db1b8;--line:#27404c;--teal:#4cc9bb;--teal-soft:#12383a;--saffron:#f5b83d;--saffron-soft:#3a2f12;--rose:#f08a62;--good:#58c98a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a22;--surface:#152530;--ink:#e8f0ee;--muted:#9db1b8;--line:#27404c;--teal:#4cc9bb;--teal-soft:#12383a;--saffron:#f5b83d;--saffron-soft:#3a2f12;--rose:#f08a62;--good:#58c98a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;min-height:56px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{font-family:var(--display);font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand span{color:var(--teal)}
+nav.links{display:flex;gap:4px 16px;flex-wrap:wrap}
+nav.links a{font-size:15px;font-weight:600;color:var(--muted);text-decoration:none;padding:4px 2px}
+nav.links a:hover{color:var(--teal)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Rural Women <span>&amp; Digital Finance</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#why">Why it matters</a><a href="#goals">Objectives</a><a href="#method">Method</a><a href="#selfcheck">Self-check</a><a href="#barriers">Barriers</a><a href="#resources">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding:56px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.eyebrow{font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+.hero p.lead{margin-top:18px;color:var(--muted);font-size:20px;max-width:34em}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tag{font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
+.tag.s{background:var(--saffron-soft);color:var(--ink)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;font:600 17px var(--body);padding:12px 22px;border-radius:10px;border:2px solid var(--teal);background:var(--teal);color:#fff;text-decoration:none;cursor:pointer}
+:root[data-theme="dark"] .btn{color:#06201d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#06201d}}
+.btn.ghost{background:transparent;color:var(--teal)}
+.ladder{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 30px rgba(10,40,50,.08)}
+.ladder h2{font-size:18px;margin-bottom:4px}
+.ladder .sub{font-size:15px;color:var(--muted);margin-bottom:16px}
+.rung{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;margin-top:8px;font-weight:600}
+.rung b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:15px;flex:none}
+.rung small{display:block;font-weight:400;color:var(--muted);font-size:14px;line-height:1.3}
+.r1{background:var(--teal-soft);margin-left:0}.r2{background:var(--teal-soft);margin-left:18px}.r3{background:var(--saffron-soft);margin-left:36px}.r4{background:var(--saffron-soft);margin-left:54px}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.r3{margin-left:24px}.r4{margin-left:36px}.r2{margin-left:12px}}
+</style>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">AICW Fellowship project, 2026</p>
+      <h1>A Study on Financial Literacy and Digital Financial Inclusion among Rural Women</h1>
+      <p class="lead">Many rural women have a bank account. Fewer know how to budget, borrow safely or pay by phone with confidence. This study measures that gap and looks for what closes it.</p>
+      <div class="tags"><span class="tag">SDG 5 Gender Equality</span><span class="tag">SDG 8 Decent Work &amp; Growth</span><span class="tag">SDG 1 No Poverty</span><span class="tag s">Excel · Power BI · Copilot</span></div>
+      <div class="cta"><a class="btn" href="#selfcheck">Try the self-check</a><a class="btn ghost" href="#method">See how the study works</a></div>
+    </div>
+    <aside class="ladder" aria-label="From account to active use">
+      <h2>From account to active use</h2>
+      <p class="sub">The four steps this study looks at.</p>
+      <div class="rung r1"><b>1</b><span>Has an account<small>Jan Dhan or other savings account</small></span></div>
+      <div class="rung r2"><b>2</b><span>Knows the basics<small>Interest, inflation, loans, safety</small></span></div>
+      <div class="rung r3"><b>3</b><span>Trusts and has access<small>Own phone, local language, no fear of fraud</small></span></div>
+      <div class="rung r4"><b>4</b><span>Uses digital services<small>UPI, mobile banking, online payments</small></span></div>
+    </aside>
+  </div>
+</section>
+
+<style>
+section.block{padding:52px 0;border-top:1px solid var(--line)}
+section.block>.wrap>h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+.intro{color:var(--muted);max-width:40em;margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:17px}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal);margin-bottom:14px}
+.ico svg{width:22px;height:22px}
+</style>
+<section class="block" id="why">
+  <div class="wrap">
+    <h2>Why this matters</h2>
+    <p class="intro">An account opens the door. Literacy, skills and trust decide whether a woman walks through it.</p>
+    <div class="cards">
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div><h3>Accounts sit unused</h3><p>Bank access has grown fast, but an account that is opened and never used does not help a household save, borrow or pay.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Fraud is a real fear</h3><p>Fake bank calls and OTP scams make many women avoid digital payments, and cash keeps them dependent on others for money tasks.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5M17 6.5a3 3 0 010 5.5M18 14.8c2 .6 3.3 2.3 3.6 5.2"/></svg></div><h3>Whole households benefit</h3><p>When women manage money confidently, spending on food, health and children's schooling tends to improve, and so does their say in family decisions.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+ol.goals{list-style:none;counter-reset:g;padding:0;margin:0;display:grid;gap:12px}
+ol.goals li{counter-increment:g;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+ol.goals li::before{content:counter(g);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font:700 17px var(--display)}
+:root[data-theme="dark"] ol.goals li::before{color:#06201d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ol.goals li::before{color:#06201d}}
+ol.goals strong{display:block;font-family:var(--display);font-size:19px}
+ol.goals span{color:var(--muted);font-size:17px}
+</style>
+<section class="block" id="goals">
+  <div class="wrap">
+    <h2>Objectives</h2>
+    <p class="intro">Five questions the study sets out to answer.</p>
+    <ol class="goals">
+      <li><div><strong>How literate are they?</strong><span>Measure knowledge, attitude and behaviour around saving, interest, inflation, credit and safety.</span></div></li>
+      <li><div><strong>How digitally included are they?</strong><span>Record account ownership and use of mobile banking, UPI and other digital payments.</span></div></li>
+      <li><div><strong>Do the two move together?</strong><span>Compare literacy and digital use across age, education, occupation and income groups.</span></div></li>
+      <li><div><strong>What holds women back?</strong><span>Find the barriers: no smartphone, low digital skills, language, trust and fear of fraud.</span></div></li>
+      <li><div><strong>Can AI tools speed up the work?</strong><span>Use Excel, Power BI and Copilot to clean, score, visualise and summarise the survey data.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
+.step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px 20px}
+.step .n{font:800 14px var(--display);color:var(--saffron);letter-spacing:.06em;text-transform:uppercase}
+.step h3{font-size:20px;margin:6px 0 8px}
+.step p{color:var(--muted);font-size:17px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+</style>
+<section class="block" id="method">
+  <div class="wrap">
+    <h2>How the study works</h2>
+    <p class="intro">A primary survey of rural women, analysed with tools a village bank or NGO already has access to.</p>
+    <div class="steps">
+      <article class="step"><span class="n">Step 1</span><h3>Survey</h3><p>A short questionnaire in the local language covers background, literacy questions, digital use and barriers.</p><div class="chips"><span class="chip">Forms</span><span class="chip">Chatbot drafting</span></div></article>
+      <article class="step"><span class="n">Step 2</span><h3>Clean and score</h3><p>Remove duplicates, standardise answers, then compute a Financial Literacy Score and a Digital Inclusion Index.</p><div class="chips"><span class="chip">Excel</span><span class="chip">Copilot formulas</span></div></article>
+      <article class="step"><span class="n">Step 3</span><h3>Analyse</h3><p>Cross-tabulate by age, education and occupation, and test how literacy relates to digital use.</p><div class="chips"><span class="chip">Pivot tables</span><span class="chip">Correlation</span></div></article>
+      <article class="step"><span class="n">Step 4</span><h3>Show and advise</h3><p>Build a dashboard and turn the patterns into plain recommendations for banks, NGOs and panchayats.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">AI summary</span></div></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.tool{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+@media (max-width:860px){.tool{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.panel h3{font-size:22px;margin-bottom:6px}
+.note{font-size:15px;color:var(--muted)}
+.prog{display:flex;align-items:center;gap:10px;margin:16px 0 6px;font-size:15px;color:var(--muted);font-weight:600}
+.bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.q{font-size:20px;font-weight:600;margin:14px 0 14px;line-height:1.4}
+.opts{display:grid;gap:10px}
+.opt{font:500 17px var(--body);text-align:left;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--good);background:var(--teal-soft)}
+.opt.no{border-color:var(--rose)}
+.why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--saffron-soft);font-size:16px}
+.row{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.result .score{font:800 54px var(--display);color:var(--teal);line-height:1}
+.result .lvl{font:700 22px var(--display);margin:6px 0 8px}
+.checks{display:grid;gap:8px;margin:16px 0}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:2px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg);font-size:17px}
+.checks input{width:20px;height:20px;margin-top:3px;accent-color:var(--teal);flex:none}
+.checks label:has(input:checked){border-color:var(--teal);background:var(--teal-soft)}
+.meter{display:flex;gap:6px;margin:6px 0 12px}
+.meter i{flex:1;height:10px;border-radius:99px;background:var(--line)}
+.meter i.on{background:var(--saffron)}
+.stage{font:700 20px var(--display)}
+</style>
+<section class="block" id="selfcheck">
+  <div class="wrap">
+    <h2>Try the self-check</h2>
+    <p class="intro">Two quick tools anyone can use. They are learning aids and are separate from the survey itself. Nothing you enter is stored or sent.</p>
+    <div class="tool">
+      <div class="panel" id="quiz" aria-live="polite">
+        <h3>Money basics quiz</h3>
+        <p class="note">Six questions on interest, inflation, loans and safe digital payments.</p>
+        <div id="quizBody"></div>
+      </div>
+      <div class="panel">
+        <h3>Digital banking checklist</h3>
+        <p class="note">Tick everything that is true for you today.</p>
+        <div class="checks" id="checks"></div>
+        <div class="meter" id="meter" aria-hidden="true"></div>
+        <p class="stage" id="stage"></p>
+        <p class="note" id="stageNote" style="margin-top:6px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.barrier{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.barrier h3{font-size:19px;color:var(--rose);margin-bottom:6px}
+.barrier p{color:var(--muted);font-size:16.5px}
+.barrier p b{color:var(--ink)}
+</style>
+<section class="block" id="barriers">
+  <div class="wrap">
+    <h2>Barriers the survey asks about</h2>
+    <p class="intro">Each barrier is paired with a practical response that banks and local groups can test.</p>
+    <div class="bgrid">
+      <article class="barrier"><h3>No personal smartphone</h3><p>A shared or family phone limits privacy and practice. <b>Could help:</b> bank correspondent days where women try payments on a demo phone.</p></article>
+      <article class="barrier"><h3>Low digital skills</h3><p>Apps feel confusing when learned alone. <b>Could help:</b> peer trainers from self-help groups and short, repeated hands-on sessions.</p></article>
+      <article class="barrier"><h3>Language</h3><p>Most apps and bank messages are in English or Hindi. <b>Could help:</b> regional-language voice guides and picture-based steps.</p></article>
+      <article class="barrier"><h3>Fear of fraud</h3><p>One scam story in the village can stop many women from trying. <b>Could help:</b> simple rules taught early: never share a PIN or OTP, and you never need a PIN to receive money.</p></article>
+      <article class="barrier"><h3>Low trust in the system</h3><p>Past errors, failed transactions and distance from a branch erode confidence. <b>Could help:</b> a named local contact and quick complaint routes.</p></article>
+      <article class="barrier"><h3>Limited family support</h3><p>Decisions about money may sit with male relatives. <b>Could help:</b> household-level sessions, not only women-only camps.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.view{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:18px 20px}
+.view h3{font-size:18px;margin-bottom:6px}
+.view p{color:var(--muted);font-size:16px}
+.mini{display:flex;align-items:flex-end;gap:5px;height:42px;margin-bottom:12px}
+.mini i{flex:1;background:var(--teal);opacity:.35;border-radius:3px 3px 0 0}
+</style>
+<section class="block" id="dashboard">
+  <div class="wrap">
+    <h2>What the dashboard will show</h2>
+    <p class="intro">Survey results are not published here yet. These are the four views the Power BI dashboard is built around. The bars are only a sketch of each view.</p>
+    <div class="dash">
+      <article class="view"><div class="mini" aria-hidden="true"><i style="height:30%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i></div><h3>Literacy levels</h3><p>Share of respondents with low, medium and high literacy scores.</p></article>
+      <article class="view"><div class="mini" aria-hidden="true"><i style="height:90%"></i><i style="height:65%"></i><i style="height:40%"></i><i style="height:25%"></i></div><h3>Digital service use</h3><p>UPI, mobile banking, ATM and e-wallet use by age and education.</p></article>
+      <article class="view"><div class="mini" aria-hidden="true"><i style="height:25%"></i><i style="height:45%"></i><i style="height:65%"></i><i style="height:90%"></i></div><h3>Literacy and digital use</h3><p>Average digital inclusion index for each literacy level.</p></article>
+      <article class="view"><div class="mini" aria-hidden="true"><i style="height:100%"></i><i style="height:80%"></i><i style="height:60%"></i><i style="height:35%"></i></div><h3>Barriers</h3><p>Which barriers women report most, ranked.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.res a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.res a:hover{border-color:var(--teal)}
+.res strong{display:block;font-family:var(--display);font-size:18px;color:var(--teal)}
+.res span{color:var(--muted);font-size:16px}
+.alert{margin-top:22px;padding:16px 18px;border-radius:12px;background:var(--saffron-soft);font-size:17px}
+</style>
+<section class="block" id="resources">
+  <div class="wrap">
+    <h2>Resources</h2>
+    <p class="intro">Official sources for learning more or reporting a problem.</p>
+    <div class="res">
+      <a href="https://www.rbi.org.in" rel="noopener"><strong>Reserve Bank of India</strong><span>Financial education material and consumer awareness.</span></a>
+      <a href="https://www.ncfe.org.in" rel="noopener"><strong>National Centre for Financial Education</strong><span>Financial literacy resources and survey reports.</span></a>
+      <a href="https://www.worldbank.org/en/publication/globalfindex" rel="noopener"><strong>World Bank Global Findex</strong><span>Global data on account ownership and digital payments.</span></a>
+      <a href="https://www.npci.org.in" rel="noopener"><strong>NPCI (UPI)</strong><span>How UPI works and safe-use guidance.</span></a>
+      <a href="https://pmjdy.gov.in" rel="noopener"><strong>Pradhan Mantri Jan Dhan Yojana</strong><span>Official page for the basic bank account scheme.</span></a>
+      <a href="https://cybercrime.gov.in" rel="noopener"><strong>National Cyber Crime Reporting Portal</strong><span>Report online financial fraud.</span></a>
+    </div>
+    <p class="alert"><b>If you think you were cheated online,</b> call the cyber fraud helpline 1930 as soon as possible and tell your bank.</p>
+  </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;gap:12px 24px;justify-content:space-between;flex-wrap:wrap}
+</style>
+<footer>
+  <div class="wrap">
+    <p>Prepared for the AICW Fellowship Program 2026, a collaboration of Edunet Foundation, Microsoft, LinkedIn and SAP.</p>
+    <p>Academic project. The quiz is for learning and is not financial advice.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+var QUIZ=[
+{q:"You put ₹1,000 in a scheme paying 5% simple interest a year. How much interest do you earn in 2 years?",o:["₹50","₹100","₹150"],a:1,e:"5% of ₹1,000 is ₹50 a year. Over 2 years that is ₹100."},
+{q:"Prices rise 6% a year but your savings earn 4% a year. After one year, what can your money buy?",o:["More than before","The same as before","Less than before"],a:2,e:"Prices grew faster than your savings, so your money buys a little less. This is the effect of inflation."},
+{q:"A caller says he is from your bank and asks for your OTP to 'fix' your account. What do you do?",o:["Give the OTP, he sounds official","End the call and contact the bank on its official number","Give only the first three digits"],a:1,e:"A bank never asks for your PIN or OTP. End the call and use the number printed on your passbook or card."},
+{q:"To receive money by UPI, you must enter your UPI PIN.",o:["True","False"],a:1,e:"A PIN is only for sending money. If someone asks you to enter a PIN to receive money, it is a scam."},
+{q:"Before taking a loan, what is the most important thing to check?",o:["Only the monthly instalment","The interest rate and the total amount you will repay","How many friends took the same loan"],a:1,e:"The instalment can hide a high cost. The interest rate and total repayment show what the loan really costs."},
+{q:"Up to what amount is a depositor's money insured in a bank, per bank, if the bank fails?",o:["₹1 lakh","₹5 lakh","₹10 lakh"],a:1,e:"The Deposit Insurance and Credit Guarantee Corporation (DICGC) insures deposits up to ₹5 lakh per depositor per bank."}
+];
+var LEVELS=[[2,"Getting started","A good time to learn the basics. Try the resources below, ideally with a group of women or a bank mitra."],[4,"Building confidence","You know many of the basics. Review the questions you missed, especially on safety."],[6,"Money smart","Strong basics. Share what you know with others, since peer teaching is one of the best ways to spread it."]];
+var i=0,score=0,answered=false,body=document.getElementById("quizBody");
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function show(){
+ answered=false;var d=QUIZ[i];
+ var h='<div class="prog"><span>Question '+(i+1)+' of '+QUIZ.length+'</span><div class="bar"><i style="width:'+(i/QUIZ.length*100)+'%"></i></div></div>';
+ h+='<p class="q">'+esc(d.q)+'</p><div class="opts">';
+ d.o.forEach(function(t,k){h+='<button type="button" class="opt" data-k="'+k+'">'+esc(t)+'</button>'});
+ h+='</div><div id="fb"></div>';
+ body.innerHTML=h;
+}
+function finish(){
+ var L=LEVELS.find(function(l){return score<=l[0]});
+ body.innerHTML='<div class="result"><div class="prog"><span>Done</span><div class="bar"><i style="width:100%"></i></div></div><p class="score">'+score+'/'+QUIZ.length+'</p><p class="lvl">'+L[1]+'</p><p>'+L[2]+'</p><div class="row"><button type="button" class="btn" id="again">Take it again</button></div></div>';
+}
+body.addEventListener("click",function(ev){
+ var b=ev.target.closest("button");if(!b)return;
+ if(b.id==="again"){i=0;score=0;show();return}
+ if(b.id==="next"){i++;if(i>=QUIZ.length)finish();else show();return}
+ if(b.classList.contains("opt")&&!answered){
+  answered=true;var k=+b.dataset.k,d=QUIZ[i];
+  if(k===d.a)score++;
+  body.querySelectorAll(".opt").forEach(function(o,n){o.disabled=true;if(n===d.a)o.classList.add("ok");else if(n===k)o.classList.add("no")});
+  document.getElementById("fb").innerHTML='<p class="why"><b>'+(k===d.a?"Correct. ":"Not quite. ")+'</b>'+esc(d.e)+'</p><div class="row"><button type="button" class="btn" id="next">'+(i===QUIZ.length-1?"See my result":"Next question")+'</button></div>';
+  document.getElementById("next").focus();
+ }
+});
+show();
+
+var CH=["I have a bank account in my own name.","I have a phone I can use for banking, not only for calls.","I can check my balance without asking anyone.","I have sent or received money by UPI.","I know I should never share my PIN or OTP with anyone."];
+var ST=[["Not started yet","A first step is a personal account and a few supervised tries at checking a balance."],["Getting access","Access is there. Practice with a trusted helper will build skills."],["Learning to use","You are on your way. Try a small UPI payment with someone beside you."],["Using regularly","You use digital services. Help another woman take her first step."],["Almost there","Only one step left. Pick the item you did not tick and practise it with someone you trust."],["Fully active","You have access, skills and safety habits. You are at the top of the ladder."]];
+var cEl=document.getElementById("checks"),mEl=document.getElementById("meter");
+CH.forEach(function(t,k){cEl.insertAdjacentHTML("beforeend",'<label for="c'+k+'"><input type="checkbox" id="c'+k+'"><span>'+t+'</span></label>');mEl.insertAdjacentHTML("beforeend","<i></i>")});
+function upd(){
+ var n=cEl.querySelectorAll("input:checked").length;
+ mEl.querySelectorAll("i").forEach(function(x,k){x.classList.toggle("on",k<n)});
+ document.getElementById("stage").textContent=n+" of "+CH.length+": "+ST[n][0];
+ document.getElementById("stageNote").textContent=ST[n][1];
+}
+cEl.addEventListener("change",upd);upd();
+})();
+</script>
+</body>
+</html>
